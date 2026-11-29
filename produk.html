@@ -6,6 +6,7 @@
     <title>Produk Kopakopi - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/app.js" defer></script>
+    <script type="module" src="js/catalog-api.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
@@ -50,7 +51,7 @@
           <button type="button" class="filter-button" data-filter="Biji kopi" aria-pressed="false">Biji kopi</button>
           <button type="button" class="filter-button" data-filter="Makanan" aria-pressed="false">Makanan</button>
         </div>
-        <p id="produk-status" aria-live="polite"></p>
+        <p id="produk-status" aria-live="polite">Memuat data produk...</p>
         <div class="product-list" id="produk-dinamis"></div>
       </section>
 

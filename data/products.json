@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "nama": "Hazelnut Latte",
+    "kategori": "Minuman",
+    "harga": 25000,
+    "stok": 12,
+    "unggulan": true,
+    "deskripsi": "Perpaduan kopi dan susu dengan rasa kacang hazel yang manis."
+  },
+  {
+    "id": 2,
+    "nama": "Cappuccino",
+    "kategori": "Minuman",
+    "harga": 22000,
+    "stok": 8,
+    "unggulan": true,
+    "deskripsi": "Perpaduan espresso, susu, dan foam yang lembut dengan rasa creamy yang nikmat."
+  },
+  {
+    "id": 3,
+    "nama": "Butterscotch Latte",
+    "kategori": "Minuman",
+    "harga": 30000,
+    "stok": 3,
+    "unggulan": true,
+    "deskripsi": "Perpaduan kopi dan susu dengan rasa gula merah dan mentega yang manis serta creamy."
+  },
+  {
+    "id": 4,
+    "nama": "Kopi Arabika 500 gram",
+    "kategori": "Biji kopi",
+    "harga": 204000,
+    "stok": 9,
+    "unggulan": false,
+    "deskripsi": "Biji kopi arabika untuk seduh harian di rumah atau kantor."
+  },
+  {
+    "id": 5,
+    "nama": "Kopi Robusta 250 gram",
+    "kategori": "Biji kopi",
+    "harga": 50000,
+    "stok": 0,
+    "unggulan": false,
+    "deskripsi": "Biji kopi robusta dengan body kuat untuk pencinta kopi pekat."
+  },
+  {
+    "id": 6,
+    "nama": "Hazelnut Latte Botol 1 Liter",
+    "kategori": "Minuman",
+    "harga": 85000,
+    "stok": 6,
+    "unggulan": false,
+    "deskripsi": "Hazelnut latte kemasan botol besar untuk dibagi bersama."
+  }
+]
