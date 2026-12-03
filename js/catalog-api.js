@@ -1,4 +1,5 @@
 // P13 - Katalog produk: data dari JSON, diambil dengan Fetch API
+// P14 - Kartu produk memakai grid dan component card Bootstrap 5
 const DATA_URL = "data/products.json";
 const STOK_MENIPIS = 5;
 
@@ -28,14 +29,22 @@ function statusStok(stok) {
 function buatElemenProduk(produk) {
   const status = statusStok(produk.stok);
 
-  const kartu = document.createElement("article");
-  kartu.classList.add("product-card");
+  // P14: article menjadi kolom grid Bootstrap, isinya component card
+  const kolom = document.createElement("article");
+  kolom.classList.add("col-md-6", "col-lg-4");
+
+  const kartu = document.createElement("div");
+  kartu.classList.add("card", "product-card", "h-100", "shadow-sm");
+
+  const isi = document.createElement("div");
+  isi.classList.add("card-body", "d-flex", "flex-column", "gap-2");
 
   const kategori = document.createElement("p");
   kategori.classList.add("meta");
   kategori.textContent = produk.kategori;
 
   const nama = document.createElement("h3");
+  nama.classList.add("h5", "card-title");
   nama.textContent = produk.nama;
 
   const badges = document.createElement("p");
@@ -52,14 +61,29 @@ function buatElemenProduk(produk) {
   badges.append(labelStok);
 
   const deskripsi = document.createElement("p");
+  deskripsi.classList.add("card-text");
   deskripsi.textContent = produk.deskripsi;
 
   const harga = document.createElement("p");
-  harga.classList.add("price");
+  harga.classList.add("price", "mb-0");
   harga.textContent = formatRupiah(produk.harga);
 
-  kartu.append(kategori, nama, badges, deskripsi, harga);
-  return kartu;
+  // tombol aksi: produk habis diarahkan ke admin, lainnya ke halaman kontak
+  const aksi = document.createElement("div");
+  aksi.classList.add("card-actions", "mt-auto", "pt-2");
+  const tautan = document.createElement("a");
+  tautan.href = "kontak.html";
+  tautan.classList.add("btn", produk.stok === 0 ? "btn-outline-secondary" : "btn-primary");
+  const ikon = document.createElement("i");
+  ikon.classList.add("bi", produk.stok === 0 ? "bi-chat-dots" : "bi-bag");
+  ikon.setAttribute("aria-hidden", "true");
+  tautan.append(ikon, produk.stok === 0 ? " Hubungi admin" : " Tanya produk");
+  aksi.append(tautan);
+
+  isi.append(kategori, nama, badges, deskripsi, harga, aksi);
+  kartu.append(isi);
+  kolom.append(kartu);
+  return kolom;
 }
 
 function filterKategori(daftar, kategori) {
@@ -85,12 +109,20 @@ function tandaiTombolAktif(kategori) {
 
 /* ---------- UI state: loading, error, empty, success ---------- */
 
+// P14: #produk-dinamis kini .row, jadi pesan state dibungkus kolom penuh agar sejajar
+function bungkusKolom(elemen) {
+  const kolom = document.createElement("div");
+  kolom.classList.add("col-12");
+  kolom.append(elemen);
+  return kolom;
+}
+
 function tampilkanLoading() {
   const loading = document.createElement("p");
   loading.classList.add("loading-state");
   loading.setAttribute("role", "status");
   loading.textContent = "Memuat produk...";
-  wadahProduk.replaceChildren(loading);
+  wadahProduk.replaceChildren(bungkusKolom(loading));
   teksStatus.textContent = "Sedang memuat data produk.";
   teksRingkasan.textContent = "";
   teksRekomendasi.textContent = "";
@@ -111,7 +143,7 @@ function tampilkanError(pesan) {
   tombolUlang.addEventListener("click", muatKatalog);
 
   kotak.append(teks, tombolUlang);
-  wadahProduk.replaceChildren(kotak);
+  wadahProduk.replaceChildren(bungkusKolom(kotak));
   teksStatus.textContent = "Data produk tidak dapat ditampilkan.";
   aturFilter(false);
 }
@@ -129,7 +161,7 @@ function renderProducts(daftar, kategori) {
 
   if (hasil.length === 0) {
     // empty state: fetch berhasil, tetapi kategori ini tidak punya produk
-    wadahProduk.append(buatEmptyState(kategori));
+    wadahProduk.append(bungkusKolom(buatEmptyState(kategori)));
   } else {
     // success state
     wadahProduk.append(...hasil.map(buatElemenProduk));

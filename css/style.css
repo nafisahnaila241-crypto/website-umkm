@@ -534,3 +534,93 @@ fieldset[aria-invalid="true"]{ border: 2.5px solid #b3261e; background: #fff5f3;
    }
    .panel input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--matcha-400); flex: none; }
    .panel button { margin-top: 10px; min-height: var(--tap-min); }
+/* =========================================================
+   P14: integrasi Bootstrap 5 secara selektif (produk.html)
+   Bootstrap dimuat SEBELUM file ini, jadi aturan di bawah
+   menjaga identitas brand Kopakopi tetap menang.
+   ========================================================= */
+
+/* Konflik 1 - reboot Bootstrap menurunkan font-weight heading menjadi 500 */
+h1, h2, h3, h4 { font-weight: 700; }
+.product-card .card-title { color: var(--coffee-800); font-weight: 700; }
+/* h2 memakai margin-bottom reboot Bootstrap (.5rem); beri napas sebelum row */
+.page.container > section > h2 { margin-bottom: 16px; }
+
+/* Konflik 2 - class .badge milik Bootstrap bernama sama dengan .badge custom (P09).
+   Bootstrap menambah line-height: 1, white-space: nowrap, text-align: center
+   dan warna teks putih. Properti yang bocor itu dikembalikan di sini; warna
+   per status tetap dari .badge--unggulan/tersedia/terbatas/habis. */
+.badge {
+  line-height: inherit;
+  white-space: normal;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+/* Konflik 3 - .product-card (padding 22px) + .card-body (padding 1rem) = padding ganda */
+.product-card.card { padding: 0; }
+.product-card .card-body { padding: 22px; }
+.product-card .card-body > * { margin: 0; }
+
+/* Konflik 4 - Bootstrap menghapus outline pada .btn/.accordion-button:focus-visible;
+   focus ring dari P05-P12 dikembalikan agar navigasi keyboard tetap terlihat */
+.btn:focus-visible,
+.accordion-button:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-focus-halo);
+}
+
+/* Tombol Bootstrap memakai palet brand lewat CSS variable bawaan Bootstrap */
+.btn {
+  --bs-btn-border-radius: var(--radius-control);
+  min-height: var(--tap-min);
+  padding: 10px 18px;
+  font-weight: 800;
+}
+.btn-primary {
+  --bs-btn-color: var(--color-action-text);
+  --bs-btn-bg: var(--color-action-bg);
+  --bs-btn-border-color: var(--color-border-card);
+  --bs-btn-hover-color: var(--color-action-text);
+  --bs-btn-hover-bg: var(--color-action-bg-hover);
+  --bs-btn-hover-border-color: var(--color-border-card);
+  --bs-btn-active-color: var(--color-action-text);
+  --bs-btn-active-bg: var(--matcha-200);
+  --bs-btn-active-border-color: var(--color-border-card);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--coffee-800);
+  --bs-btn-border-color: var(--coffee-500);
+  --bs-btn-hover-color: var(--cream-50);
+  --bs-btn-hover-bg: var(--coffee-800);
+  --bs-btn-hover-border-color: var(--coffee-800);
+  --bs-btn-active-color: var(--cream-50);
+  --bs-btn-active-bg: var(--coffee-800);
+  --bs-btn-active-border-color: var(--coffee-800);
+}
+
+/* Kategori produk (row + col-md-4) */
+.kategori-item {
+  --bs-border-color: var(--cream-200);
+  color: var(--coffee-800);
+  background: var(--cream-100);
+  font-weight: 700;
+}
+.kategori-item .bi { color: var(--matcha-400); font-size: 1.25rem; }
+
+/* Accordion FAQ */
+.accordion {
+  --bs-accordion-color: var(--text);
+  --bs-accordion-bg: var(--white);
+  --bs-accordion-border-color: var(--cream-200);
+  --bs-accordion-border-radius: var(--radius-control);
+  --bs-accordion-inner-border-radius: calc(var(--radius-control) - 1px);
+  --bs-accordion-btn-color: var(--coffee-800);
+  --bs-accordion-active-color: var(--coffee-950);
+  --bs-accordion-active-bg: var(--cream-100);
+  --bs-accordion-btn-focus-box-shadow: none;
+}
+.accordion-button { min-height: var(--tap-min); font-weight: 700; }
+/* button:hover global (matcha) akan menimpa accordion-button; samakan dengan brand */
+.accordion-button:hover { background-color: var(--cream-100); }
